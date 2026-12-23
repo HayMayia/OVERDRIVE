@@ -1,0 +1,115 @@
+{
+  "games": {
+    "foosball": {
+      "name": "Foosball",
+      "mode": "none",
+      "source": "manual",
+      "tagline": "Grab a friend and spin to win.",
+      "how": "Pick a side, grab the rods and out-score the player across the table.",
+      "active": true,
+      "order": 1
+    },
+    "wire-buzz": {
+      "name": "Wire Buzz",
+      "mode": "none",
+      "source": "manual",
+      "tagline": "Steady hands only. Don't touch the wire.",
+      "how": "Guide the ring from one end of the wire to the other. Touch it and it buzzes.",
+      "active": true,
+      "order": 2
+    },
+    "basketball": {
+      "name": "Hoop Blitz",
+      "mode": "high-score",
+      "source": "esp32",
+      "tagline": "Beat the machine. Highest score holds the crown.",
+      "how": "Sink as many shots as you can before the clock runs out. The hoop counts for you.",
+      "active": true,
+      "order": 3
+    },
+    "cup-tower": {
+      "name": "Cup Tower",
+      "mode": "high-score",
+      "source": "manual",
+      "tagline": "Stack it tall before it falls.",
+      "how": "Build the tallest tower you can. Your best stack goes on the board.",
+      "active": true,
+      "order": 4
+    },
+    "balloon-darts": {
+      "name": "Balloon Darts",
+      "mode": "high-score",
+      "source": "manual",
+      "tagline": "Pop balloons, chase the top score.",
+      "how": "Throw your darts and pop as many balloons as you can.",
+      "active": true,
+      "order": 5
+    },
+    "bottle-knocker": {
+      "name": "Bottle Knocker",
+      "mode": "none",
+      "source": "manual",
+      "tagline": "One ball. Knock them all down.",
+      "how": "Line up your throw and clear every bottle off the stand.",
+      "active": true,
+      "order": 6
+    },
+    "10-second-stop": {
+      "name": "10 Second Stop",
+      "mode": "winners",
+      "source": "manual",
+      "tagline": "Stop the clock at 10.00 to win a reward.",
+      "how": "Start the clock, then stop it as close to 10.00 seconds as you can.",
+      "active": true,
+      "order": 7
+    },
+    "spin-the-wheel": {
+      "name": "Spin The Wheel",
+      "mode": "winners",
+      "source": "manual",
+      "tagline": "One spin, one shot at a reward.",
+      "how": "Give the wheel a good spin and see where the pointer lands.",
+      "active": true,
+      "order": 8
+    },
+    "riddle-jar": {
+      "name": "Riddle Jar",
+      "mode": "winners",
+      "source": "manual",
+      "tagline": "Pull a riddle, crack it, claim a reward.",
+      "how": "Draw a note from the jar and solve the riddle written on it.",
+      "active": true,
+      "order": 9
+    }
+  },
+  "menu": {
+    "maggi": {
+      "name": "Maggi",
+      "description": "Hot masala noodles, made fresh at the stall.",
+      "price": 40,
+      "status": "in_stock",
+      "order": 1
+    },
+    "chocolate-parle-g-rolls": {
+      "name": "Chocolate-filled Parle-G rolls",
+      "description": "Crunchy Parle-G rolled with melty chocolate inside.",
+      "price": 30,
+      "status": "in_stock",
+      "order": 2
+    },
+    "choco-lava-muffin": {
+      "name": "Choco Lava Muffin",
+      "description": "Warm muffin with a gooey chocolate centre.",
+      "price": 40,
+      "status": "in_stock",
+      "order": 3
+    },
+    "combo-pass": {
+      "name": "Combo Pass",
+      "description": "One pass, all the games, plus a snack.",
+      "price": 60,
+      "status": "in_stock",
+      "order": 4
+    }
+  }
+}

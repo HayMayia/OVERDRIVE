@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "games": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$gameId": {
+        ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('name').val().length > 0 && (newData.child('source').val() === 'esp32' || newData.child('source').val() === 'manual') && (newData.child('mode').val() === 'high-score' || newData.child('mode').val() === 'winners' || newData.child('mode').val() === 'none') && newData.child('active').isBoolean() && (!newData.hasChild('tagline') || (newData.child('tagline').isString() && newData.child('tagline').val().length <= 140)) && (!newData.hasChild('how') || (newData.child('how').isString() && newData.child('how').val().length <= 220)) && (!newData.hasChild('price') || (newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('price').val() <= 10000)) && (!newData.hasChild('order') || (newData.child('order').isNumber() && newData.child('order').val() >= 0 && newData.child('order').val() <= 999))"
+      }
+    },
+    "menu": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$itemId": {
+        ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('name').val().length > 0 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('price').val() <= 10000 && (newData.child('status').val() === 'in_stock' || newData.child('status').val() === 'low_stock' || newData.child('status').val() === 'out_of_stock') && (!newData.hasChild('description') || (newData.child('description').isString() && newData.child('description').val().length <= 140)) && (!newData.hasChild('order') || (newData.child('order').isNumber() && newData.child('order').val() >= 0 && newData.child('order').val() <= 999))"
+      }
+    },
+    "scores": {
+      ".read": true,
+      ".indexOn": [
+        "game",
+        "score",
+        "timestamp"
+      ],
+      "$id": {
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.exists() && root.child('devices').child(auth.uid).val() !== null && root.child('devices').child(auth.uid).val() === newData.child('game').val() && newData.child('player').val() === 'Anonymous' && newData.child('source').val() === 'esp32'))",
+        ".validate": "newData.child('game').isString() && newData.child('game').val().length <= 40 && newData.child('game').val().length > 0 && root.child('games').child(newData.child('game').val()).child('mode').val() === 'high-score' && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 9999 && newData.child('player').isString() && newData.child('player').val().length <= 40 && newData.child('player').val().length > 0 && newData.child('timestamp').isNumber() && (!newData.hasChild('isAnonymous') || (newData.child('isAnonymous').isBoolean() && (newData.child('isAnonymous').val() === false || newData.child('player').val() === 'Anonymous'))) && (newData.child('source').val() === 'esp32' || newData.child('source').val() === 'admin')"
+      }
+    },
+    "winners": {
+      ".read": true,
+      ".indexOn": [
+        "game",
+        "scoredAt",
+        "timestamp"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".validate": "newData.child('game').isString() && newData.child('game').val().length <= 40 && newData.child('game').val().length > 0 && root.child('games').child(newData.child('game').val()).child('mode').val() === 'winners' && newData.child('player').isString() && newData.child('player').val().length <= 40 && newData.child('player').val().length > 0 && newData.child('tries').isNumber() && newData.child('tries').val() >= 1 && newData.child('tries').val() <= 999 && newData.child('scoredAt').isNumber() && newData.child('scoredAt').val() > 0 && newData.child('reward').isString() && newData.child('reward').val().length <= 80 && newData.child('reward').val().length > 0 && newData.child('timestamp').isNumber() && (!newData.hasChild('isAnonymous') || (newData.child('isAnonymous').isBoolean() && (newData.child('isAnonymous').val() === false || newData.child('player').val() === 'Anonymous')))"
+      }
+    },
+    "announcement": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".validate": "newData.child('message').isString() && newData.child('message').val().length <= 220 && newData.child('message').val().length > 0 && newData.child('timestamp').isNumber()"
+    },
+    "adminNotes": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$id": {
+        ".validate": "newData.isString() && newData.val().length <= 60"
+      }
+    }
+  }
+}

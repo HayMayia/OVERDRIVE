@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070807">
+  <title>OVERDRIVE: Live Stall Board</title>
+  <meta name="description" content="Nine carnival games, hot snacks and live high scores at the OVERDRIVE Christmas stall on December 25, 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OVERDRIVE: The Best of the Best">
+  <meta property="og:description" content="Nine carnival games, hot snacks and live high scores. December 25, 2026.">
+  <meta property="og:url" content="https://haymayia.github.io/OVERDRIVE/">
+  <meta property="og:image" content="https://haymayia.github.io/OVERDRIVE/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <link rel="preload" href="./fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#games">Skip to the games</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" id="brand" aria-label="OVERDRIVE, back to top">
+        <span class="brand-over">OVER</span><span class="brand-drive">DRIVE</span>
+      </a>
+      <nav class="header-nav" aria-label="Sections">
+        <a href="#games">Games</a>
+        <a href="#snacks">Snacks</a>
+        <a href="#scores">Scores</a>
+        <a href="#winners">Winners</a>
+      </nav>
+      <button type="button" id="snow-toggle" class="icon-btn" aria-pressed="true" aria-label="Snowfall" title="Snowfall">
+        <svg class="i"><use href="./assets/icons.svg#snowflake"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img src="./assets/overdrive-banner.webp" alt="" width="1600" height="904" fetchpriority="high">
+    </div>
+
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="banner-stack" aria-live="polite">
+        <div id="record-banner" class="banner banner-gold" hidden>
+          <svg class="i"><use href="./assets/icons.svg#trophy"/></svg>
+          <p><strong>New high score!</strong> <span id="record-banner-text"></span></p>
+          <button type="button" class="banner-close" data-close="record-banner">Dismiss</button>
+        </div>
+        <div id="announcement-banner" class="banner banner-crimson" hidden>
+          <svg class="i"><use href="./assets/icons.svg#megaphone"/></svg>
+          <p id="announcement-text"></p>
+          <button type="button" class="banner-close" data-close="announcement-banner">Hide</button>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="tile tile-main">
+          <h1><img src="./assets/hero-plaque.webp" alt="OVERDRIVE" class="plaque" id="plaque" width="868" height="541" fetchpriority="high"></h1>
+          <p class="hero-tagline">The best of the best</p>
+          <p class="hero-copy">Food, games, and a whole lot of fun. Live scores and instant alerts.</p>
+          <div class="hero-cta">
+            <a href="#games" class="btn btn-gold">
+              <svg class="i"><use href="./assets/icons.svg#gamepad-2"/></svg>See the games
+            </a>
+            <button type="button" id="alerts-btn" class="btn btn-teal">
+              <svg class="i"><use href="./assets/icons.svg#bell-ring"/></svg><span id="alerts-label">Live alerts</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-side">
+          <button type="button" class="tile record" id="hero-record">
+            <span class="record-top">
+              <span class="record-label"><svg class="i"><use href="./assets/icons.svg#flame"/></svg>Beat the high score</span>
+              <span id="sync" class="sync"><span class="dot"></span><span id="sync-text">Connecting</span></span>
+            </span>
+            <span class="record-body">
+              <img class="record-badge" src="./assets/game-hoop-blitz.webp" alt="" width="480" height="720">
+              <strong class="record-score" id="hero-score">0</strong>
+              <span class="record-meta">
+                <span class="record-game">Hoop Blitz</span>
+                <span class="record-holder" id="hero-holder">Up for grabs</span>
+              </span>
+            </span>
+            <span class="record-cta">Tap to warm up your shot<svg class="i"><use href="./assets/icons.svg#arrow-right"/></svg></span>
+          </button>
+          <div class="stats">
+            <a class="tile stat" href="#games"><strong id="stat-games">9</strong><span>Games</span></a>
+            <a class="tile stat" href="#snacks"><strong id="stat-snacks">4</strong><span>Snacks</span></a>
+            <div class="tile stat stat-accent"><strong id="stat-day">Dec 25</strong><span id="stat-day-label">Carnival</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <main class="wrap">
+    <section id="games" class="section">
+      <div class="board">
+        <div class="garland" aria-hidden="true"></div>
+        <div class="board-inner">
+          <div class="board-head">
+            <img src="./assets/wood-title.webp" alt="" class="wood-title" width="1060" height="195">
+            <h2>Game Menu</h2>
+            <p>Tap a game to see how it works and play a warm-up round on your phone.</p>
+          </div>
+          <div id="game-grid" class="game-grid"></div>
+          <button type="button" class="btn btn-gold pick-btn" data-open-game="spin-the-wheel">
+            <svg class="i"><use href="./assets/icons.svg#shuffle"/></svg>Can't decide? Spin for it
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="snacks" class="section">
+      <div class="section-head">
+        <h2>Snack Menu</h2>
+        <p id="snack-note">Add a few to your tray and see what it comes to.</p>
+      </div>
+      <div id="snack-grid" class="snack-grid"></div>
+      <div id="tray" class="tray" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="scores" class="section">
+      <div class="scores-layout">
+        <img src="./assets/beat-the-high-score.webp" alt="" class="scores-poster" width="576" height="1038" loading="lazy">
+        <div class="scores-main">
+          <div class="section-head">
+            <h2>Beat the High Score</h2>
+            <p>The top score in each game right now. Tap one to filter the board.</p>
+          </div>
+          <div id="record-plates" class="plates"></div>
+          <div id="podium" class="podium" hidden></div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="board-title">All high scores</h3>
+              <div class="seg" role="group" aria-label="Sort scores">
+                <button type="button" data-sort="highest" aria-pressed="true">Highest</button>
+                <button type="button" data-sort="newest" aria-pressed="false">Newest</button>
+              </div>
+            </div>
+            <table class="table" id="score-table">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Game</th><th scope="col" class="num">Score</th></tr></thead>
+              <tbody id="score-body"></tbody>
+            </table>
+            <p id="score-empty" class="empty"></p>
+            <button type="button" id="show-all" class="btn btn-surface btn-sm" hidden>Show every score</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="winners" class="section">
+      <div class="section-head">
+        <h2>Prize Winners</h2>
+        <p>Everyone who cracked it and walked away with a reward.</p>
+      </div>
+      <div id="winner-boards" class="winner-boards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>OVERDRIVE, December 25, 2026</span>
+      <span class="footer-tag">The best of the best</span>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="#games"><svg class="i"><use href="./assets/icons.svg#gamepad-2"/></svg>Games</a>
+    <a href="#snacks"><svg class="i"><use href="./assets/icons.svg#utensils"/></svg>Snacks</a>
+    <a href="#scores"><svg class="i"><use href="./assets/icons.svg#trophy"/></svg>Scores</a>
+    <a href="#winners"><svg class="i"><use href="./assets/icons.svg#medal"/></svg>Winners</a>
+  </nav>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <!-- Game details and warm-up round -->
+  <dialog id="game-dialog" class="sheet game-sheet" aria-labelledby="game-title">
+    <button type="button" class="icon-btn sheet-close" data-close-dialog aria-label="Close"><svg class="i"><use href="./assets/icons.svg#x"/></svg></button>
+    <div class="game-info">
+      <div id="game-art"></div>
+      <div class="game-copy">
+        <h2 id="game-title"></h2>
+        <p id="game-how"></p>
+        <dl id="game-facts" class="facts"></dl>
+      </div>
+    </div>
+    <div class="game-play" id="game-play"></div>
+  </dialog>
+
+  <!-- Stall admin: open with 8 quick taps on the header logo, or #admin -->
+  <dialog id="admin-dialog" class="sheet admin-sheet" aria-labelledby="admin-title">
+    <button type="button" class="icon-btn sheet-close" data-close-dialog aria-label="Close"><svg class="i"><use href="./assets/icons.svg#x"/></svg></button>
+    <h2 id="admin-title">Stall Admin</h2>
+    <p class="sheet-sub" id="admin-status"></p>
+
+    <div id="admin-setup" class="notice" hidden></div>
+
+    <form id="login-form" class="form" hidden>
+      <label class="field"><span>Admin email</span><input type="email" id="login-email" required autocomplete="username"></label>
+      <label class="field"><span>Password</span><input type="password" id="login-password" required autocomplete="current-password"></label>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <div class="row">
+        <button type="submit" class="btn btn-gold">Sign in</button>
+        <button type="button" id="google-btn" class="btn btn-teal" hidden>Continue with Google</button>
+      </div>
+    </form>
+
+    <div id="admin-pending" class="notice" hidden>
+      <p><strong>One last step: approve this account.</strong></p>
+      <p>In Firebase, open Realtime Database and add this ID under <code>admins</code> with the value <code>true</code>. This panel unlocks by itself as soon as you do.</p>
+      <div class="uid-row"><code id="admin-uid"></code><button type="button" id="copy-uid" class="btn btn-gold btn-sm"><svg class="i"><use href="./assets/icons.svg#copy"/></svg>Copy</button></div>
+      <div class="row"><button type="button" class="btn btn-surface btn-sm" data-signout>Sign out</button></div>
+    </div>
+
+    <div id="admin-dash" hidden>
+      <div class="admin-top">
+        <div class="seg" role="group" aria-label="Admin sections">
+          <button type="button" data-tab="stock" aria-pressed="true">Snacks</button>
+          <button type="button" data-tab="results" aria-pressed="false">Scores</button>
+          <button type="button" data-tab="games" aria-pressed="false">Games</button>
+          <button type="button" data-tab="alerts" aria-pressed="false">Alerts</button>
+        </div>
+        <button type="button" class="btn btn-surface btn-sm" data-signout>Sign out</button>
+      </div>
+
+      <div id="starter" class="notice" hidden>
+        <p><strong>Your database is empty.</strong> Load the nine games and the snack menu to get going. You can change everything afterwards.</p>
+        <div class="row"><button type="button" id="starter-btn" class="btn btn-gold">Load starter games and menu</button></div>
+      </div>
+
+      <div data-panel="stock">
+        <div id="admin-menu" class="admin-list"></div>
+        <form id="add-snack" class="form form-grid subpanel">
+          <h3>Add a snack</h3>
+          <label class="field"><span>Name</span><input name="name" required maxlength="60"></label>
+          <label class="field"><span>Price (<span class="cur"></span>)</span><input name="price" type="number" required min="0" max="10000" step="1"></label>
+          <label class="field wide"><span>Short description</span><input name="description" maxlength="100"></label>
+          <div class="wide"><button class="btn btn-teal">Add snack</button></div>
+        </form>
+      </div>
+
+      <div data-panel="results" hidden>
+        <form id="result-form" class="form form-grid subpanel">
+          <h3 id="result-title">Add a result</h3>
+          <label class="field wide"><span>Game</span><select name="game" id="result-game" required></select></label>
+          <label class="field" data-for="high-score"><span>Score</span><input name="score" type="number" min="0" max="9999" step="1"></label>
+          <label class="field" data-for="winners"><span>Number of tries</span><input name="tries" type="number" min="1" max="999" step="1"></label>
+          <label class="field" data-for="winners"><span>Won at</span><input name="scoredAt" type="datetime-local"></label>
+          <label class="field" data-for="winners"><span>Reward won</span><input name="reward" maxlength="80"></label>
+          <label class="field"><span>Player name</span><input name="player" maxlength="40"></label>
+          <label class="check wide"><input type="checkbox" name="anon"><span>Show as "Anonymous" on the site</span></label>
+          <label class="field wide" id="note-field" hidden><span>Private note, only admins can see it</span><input name="note" maxlength="60"></label>
+          <p class="form-error wide" id="result-error" role="alert" hidden></p>
+          <div class="row wide"><button class="btn btn-gold" id="result-save">Save</button><button type="button" id="result-cancel" class="btn btn-surface" hidden>Cancel edit</button></div>
+        </form>
+        <div id="admin-results" class="admin-list"></div>
+      </div>
+
+      <div data-panel="games" hidden>
+        <p class="hint">Set a price per play and it shows on the game menu. Leave it blank to hide it.</p>
+        <div id="admin-games" class="admin-list"></div>
+        <form id="add-game" class="form form-grid subpanel">
+          <h3>Add a game</h3>
+          <label class="field"><span>Name</span><input name="name" required maxlength="60"></label>
+          <label class="field"><span>How it's tracked</span><select name="mode">
+            <option value="none">No scores, just for fun</option>
+            <option value="high-score">High score board</option>
+            <option value="winners">Prize winners list</option>
+          </select></label>
+          <label class="field wide"><span>One-line description</span><input name="tagline" maxlength="90"></label>
+          <div class="wide"><button class="btn btn-teal">Add game</button></div>
+        </form>
+      </div>
+
+      <div data-panel="alerts" hidden>
+        <form id="announce-form" class="form subpanel">
+          <h3>Announcement</h3>
+          <label class="field"><span>Shows on every open phone straight away</span><textarea name="message" rows="3" maxlength="220" required></textarea></label>
+          <div class="row"><button class="btn btn-crimson">Send to everyone</button><button type="button" id="announce-clear" class="btn btn-surface">Clear banner</button></div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="empty">This board needs JavaScript to show the games, snacks and live scores.</p></noscript>
+
+  <script src="./vendor/confetti.browser.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

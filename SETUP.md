@@ -1,6 +1,6 @@
 # Connect Firebase
 
-The site already works without Firebase: visitors can see the games and snacks, play the warm-up rounds and build a snack order. Firebase adds the live parts: high scores, prize winners, stock changes, announcements and Stall Admin.
+The site already works without Firebase: visitors can see the games and play the warm-up rounds. Firebase adds the live parts: high scores, prize winners, announcements and Stall Admin.
 
 It runs on Firebase's free Spark plan. You don't need a card.
 
@@ -8,7 +8,7 @@ It runs on Firebase's free Spark plan. You don't need a card.
 
 - There is no list of admin emails to edit, and no email verification. You approve each admin by adding their user ID to the database (step 4).
 - You don't edit the rules file. Paste it exactly as it is.
-- You don't import the seed file. One button in Stall Admin loads the games and snacks (step 6).
+- You don't import the seed file. One button in Stall Admin loads the games (step 6).
 
 Use a new Firebase project. The game IDs and the rules are different, so the old database won't fit.
 
@@ -84,11 +84,11 @@ If `databaseURL` is missing from what Firebase shows you, copy the address from 
 
 These seven values are safe to publish, because the rules from step 2 protect your data. **Never put a password in this repository.**
 
-## 6. Open Stall Admin and load the menu
+## 6. Open Stall Admin and load the games
 
 1. Open your site and tap the **OVERDRIVE** logo at the top left **8 times quickly**, or add `#admin` to the address.
 2. Sign in with an email and password from step 3.
-3. Click **Load starter games and menu**. The nine games and four snacks are now in your database.
+3. Click **Load the nine games**. They are now in your database.
 
 If you see "One last step: approve this account", that person isn't approved yet. Copy the ID shown and add it as in step 4. The panel unlocks by itself.
 
@@ -100,7 +100,6 @@ If you see "One last step: approve this account", that person isn't approved yet
 
 | Tab | What you can do |
 | --- | --- |
-| Snacks | Mark a snack in stock, almost gone or sold out. Change prices. Add or delete snacks. |
 | Scores | Add high scores and prize winners. Edit or delete them. |
 | Games | Set a price per play, hide a game, change how it's tracked, add your own. |
 | Alerts | Send an announcement to every phone that has the site open. |
@@ -117,11 +116,9 @@ How each game is tracked at the start:
 
 Open the site on a second phone, then:
 
-1. Mark Maggi as sold out. The second phone changes without a reload.
-2. Mark it back in stock.
-3. Add a Hoop Blitz score. It appears in the big tile at the top.
-4. Send an announcement, then clear it.
-5. Delete the test score.
+1. Add a Hoop Blitz score. It appears in the big tile at the top of the second phone without a reload.
+2. Send an announcement, then clear it.
+3. Delete the test score.
 
 ---
 

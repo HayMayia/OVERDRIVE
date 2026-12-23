@@ -11,7 +11,7 @@
   - Scores are queued via a FreeRTOS queue to a background worker task on Core 0.
   - Signs in with its own Firebase account, listed under devices/{uid} in the database, whose
     Security Rules ONLY allow appending new "basketball" scores as "Anonymous".
-    It CANNOT read adminNotes, edit/delete scores, or change prices/stock.
+    It CANNOT read adminNotes, edit/delete scores, or change games and prices.
 
   REQUIRED LIBRARIES (Arduino Library Manager):
   - Built-in: WiFi.h, HTTPClient.h, WiFiClientSecure.h

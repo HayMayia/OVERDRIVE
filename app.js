@@ -7,24 +7,22 @@ const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 const $ = (id) => document.getElementById(id);
 const icon = (name) => `<svg class="i" aria-hidden="true"><use href="./assets/icons.svg#${name}"/></svg>`;
 
-const STOCK = { in_stock: "In stock", low_stock: "Almost gone", out_of_stock: "Sold out" };
 const MODES = { none: "Just for fun", "high-score": "High score board", winners: "Prize winners list" };
 const GAME_ART = {
   foosball: "foosball", "wire-buzz": "wire-buzz", basketball: "hoop-blitz", "cup-tower": "cup-tower", "balloon-darts": "balloon-darts",
   "bottle-knocker": "bottle-knocker", "10-second-stop": "10-second-stop", "spin-the-wheel": "spin-the-wheel", "riddle-jar": "riddle-jar"
 };
-const SNACK_ART = [[/maggi|noodle/i, "maggi"], [/muffin|lava|cake/i, "muffin"], [/roll|parle/i, "rolls"], [/combo|pass|ticket/i, "combo"]];
 const ROWS_SHOWN = 10;
 
 const state = {
   link: "connecting", // connecting | live | off (no config yet) | error
   error: "",
-  starter: { games: {}, menu: {} },
-  data: { games: {}, menu: {}, scores: {}, winners: {}, announcement: null },
+  starter: { games: {} },
+  data: { games: {}, scores: {}, winners: {}, announcement: null },
   notes: {},
   user: null, isAdmin: false,
   filter: "all", sort: "highest", showAll: false,
-  tray: {}, editing: null,
+  editing: null,
   seen: null, hiddenAnnouncement: 0,
   alerts: localStorage.getItem("overdrive.alerts") === "true",
   auth: null, db: null, sw: null
@@ -68,12 +66,11 @@ function paint(el, html) {
 
 const isLive = () => state.link === "live";
 const byOrder = (obj) => Object.entries(obj || {}).map(([id, v]) => ({ ...v, id })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.name).localeCompare(b.name));
-const isEmptyDb = () => isLive() && !Object.keys(state.data.games).length && !Object.keys(state.data.menu).length;
-// Until the live database answers, visitors still see the full game list and menu.
+const isEmptyDb = () => isLive() && !Object.keys(state.data.games).length;
+// Until the live database answers, visitors still see the full game list.
 const useStarter = () => !isLive() || isEmptyDb();
 const allGames = () => byOrder(useStarter() ? state.starter.games : state.data.games);
 const games = (mode) => allGames().filter((g) => g.active !== false && (!mode || g.mode === mode));
-const menu = () => byOrder(useStarter() ? state.starter.menu : state.data.menu);
 const game = (id) => allGames().find((g) => g.id === id);
 const nameOf = (row) => (row.isAnonymous || !row.player ? "Anonymous" : row.player);
 
@@ -104,9 +101,9 @@ function renderHeader() {
   countUp($("hero-score"), top ? top.score : 0);
   $("hero-holder").textContent = top ? nameOf(top) : "Up for grabs";
   $("stat-games").textContent = games().length;
-  $("stat-snacks").textContent = menu().length;
+  $("stat-prizes").textContent = games("winners").length;
 
-  const items = [...games().map((g) => g.name), ...menu().map((m) => m.name)].map((n) => `<span>${esc(n)}</span><i>★</i>`).join("");
+  const items = games().map((g) => `<span>${esc(g.name)}</span><i>★</i>`).join("");
   paint($("marquee"), `<div>${items}</div><div>${items}</div>`);
 
   const a = state.data.announcement;
@@ -134,44 +131,6 @@ function renderGames() {
       </span>
       ${g.price != null ? `<span class="price-box">${money(g.price)}</span>` : `<span class="play-chip">${icon("play")}<span>${hasWarmup(g.id) ? "Warm up" : "Details"}</span></span>`}
     </button>`).join(""));
-}
-
-function renderSnacks() {
-  const live = isLive() && !isEmptyDb();
-  const items = menu();
-  paint($("snack-grid"), items.map((s) => {
-    const status = STOCK[s.status] ? s.status : "in_stock";
-    const out = live && status === "out_of_stock";
-    const art = SNACK_ART.find(([re]) => re.test(s.name));
-    const qty = state.tray[s.id] || 0;
-    const id = esc(s.id);
-    return `
-    <article class="snack${out ? " is-out" : ""}">
-      <div class="snack-art">${art ? `<img src="./assets/snack-${art[1]}.webp" alt="" width="560" height="560" loading="lazy">` : icon("utensils")}
-        ${out ? `<span class="stamp">Sold out</span>` : ""}</div>
-      <div class="snack-body">
-        <h3>${esc(s.name)}</h3>
-        <p>${esc(s.description)}</p>
-        ${live && !out ? `<span class="stock stock-${status}">${STOCK[status]}</span>` : ""}
-        <div class="snack-foot">
-          <span class="snack-price">${money(s.price)}</span>
-          ${out ? "" : qty
-            ? `<span class="stepper"><button type="button" data-tray="${id}" data-step="-1" data-k="t-${id}-less" aria-label="One less ${esc(s.name)}">${icon("minus")}</button><b>${qty}</b><button type="button" data-tray="${id}" data-step="1" data-k="t-${id}" aria-label="One more ${esc(s.name)}">${icon("plus")}</button></span>`
-            : `<button type="button" class="btn btn-gold btn-sm" data-tray="${id}" data-step="1" data-k="t-${id}" aria-label="Add ${esc(s.name)} to tray">${icon("plus")}Add</button>`}
-        </div>
-      </div>
-    </article>`;
-  }).join("") || `<p class="empty">The snack menu is being chalked up. Check back in a moment.</p>`);
-
-  const picked = items.filter((s) => state.tray[s.id] && !(live && s.status === "out_of_stock"));
-  const count = picked.reduce((n, s) => n + state.tray[s.id], 0);
-  const total = picked.reduce((n, s) => n + state.tray[s.id] * Number(s.price), 0);
-  show($("tray"), count > 0);
-  paint($("tray"), `
-    <div><strong>${plural(count, "snack")}, ${money(total)}</strong>
-    <span>${picked.map((s) => `${state.tray[s.id]} × ${esc(s.name)}`).join(", ")}</span>
-    <span class="tray-note">Show this at the counter to order.</span></div>
-    <button type="button" class="btn btn-surface btn-sm" data-clear-tray>Clear</button>`);
 }
 
 function boardNotice(what) {
@@ -298,7 +257,7 @@ async function toggleAlerts() {
       try { granted = (await Notification.requestPermission()) === "granted"; } catch { /* unsupported */ }
     }
     state.alerts = true;
-    toast("Alerts on", granted ? "We'll ping you about new records and sold-out snacks while this page is open." : "You'll see new records and sold-out snacks here while this page is open.", "teal");
+    toast("Alerts on", granted ? "We'll ping you about new records and announcements while this page is open." : "You'll see new records and announcements here while this page is open.", "teal");
   }
   localStorage.setItem("overdrive.alerts", state.alerts);
   renderAlertsButton();
@@ -307,15 +266,11 @@ async function toggleAlerts() {
 function spotChanges() {
   const now = {
     best: Object.fromEntries(games("high-score").map((g) => [g.id, best(g.id)])),
-    stock: Object.fromEntries(Object.entries(state.data.menu).map(([id, m]) => [id, m.status])),
     said: Number(state.data.announcement?.timestamp) || 0
   };
   const old = state.seen;
   state.seen = now;
   if (!old) return;
-  for (const [id, status] of Object.entries(now.stock)) {
-    if (status === "out_of_stock" && old.stock[id] && old.stock[id] !== status) notify(`${state.data.menu[id].name} is sold out`, "", "crimson", `stock-${id}`);
-  }
   for (const [id, top] of Object.entries(now.best)) {
     if (!top || top.score <= (old.best[id]?.score ?? 0)) continue;
     const text = `${game(id).name}: ${top.score} by ${nameOf(top)}`;
@@ -350,14 +305,6 @@ function renderAdmin() {
   if (!dash) return;
 
   show($("starter"), isEmptyDb());
-
-  paint($("admin-menu"), byOrder(state.data.menu).map((m) => `
-    <div class="admin-row"><div><b>${esc(m.name)}</b><small>${esc(m.description)}</small></div>
-      <div class="row">
-        <div class="seg seg-stock" role="group" aria-label="Stock for ${esc(m.name)}">${Object.entries(STOCK).map(([k, v]) => `<button type="button" class="s-${k}" data-act="stock" data-id="${esc(m.id)}" data-v="${k}" data-k="s-${esc(m.id)}-${k}" aria-pressed="${m.status === k}">${v}</button>`).join("")}</div>
-        <form class="price-edit" data-price="menu/${esc(m.id)}"><span>${esc(CUR)}</span><input name="price" type="number" min="0" max="10000" step="1" required value="${esc(m.price)}" aria-label="Price for ${esc(m.name)}"><button class="btn btn-gold btn-sm">Save</button></form>
-        ${del("menu", m.id)}
-      </div></div>`).join(""));
 
   paint($("admin-games"), byOrder(state.data.games).map((g) => `
     <div class="admin-row${g.active === false ? " is-hidden" : ""}"><div><b>${esc(g.name)}</b><small>${g.active === false ? "Hidden from visitors" : esc(g.tagline)}</small></div>
@@ -483,8 +430,7 @@ function bindAdmin() {
     }
     const b = e.target.closest("[data-act]");
     if (!b) return;
-    const { act, id, kind, v } = b.dataset;
-    if (act === "stock") save(() => ref(`menu/${id}/status`).set(v), `Marked ${STOCK[v].toLowerCase()}`);
+    const { act, id, kind } = b.dataset;
     if (act === "toggle") save(() => ref(`games/${id}/active`).set(state.data.games[id].active === false));
     if (act === "edit") editResult(kind, id);
     if (act === "delete") {
@@ -514,15 +460,8 @@ function bindAdmin() {
     save(() => ref(`${f.dataset.price}/price`).set(raw === "" ? null : Number(raw)), raw === "" ? "Price removed" : "Price saved");
   });
 
-  $("starter-btn").addEventListener("click", () => save(() => Promise.all([ref("games").set(state.starter.games), ref("menu").set(state.starter.menu)]), "Games and menu loaded"));
+  $("starter-btn").addEventListener("click", () => save(() => ref("games").set(state.starter.games), "Games loaded"));
 
-  $("add-snack").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const f = e.target;
-    const name = f.name.value.trim();
-    const id = freeId("menu", name, "snack");
-    if (name && await save(() => ref(`menu/${id}`).set({ name, price: Number(f.price.value), description: f.description.value.trim(), status: "in_stock", order: nextOrder("menu") }), `${name} is on the menu`)) f.reset();
-  });
   $("add-game").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
@@ -660,7 +599,6 @@ function fail(message) {
 function renderAll() {
   renderHeader();
   renderGames();
-  renderSnacks();
   renderScores();
   renderWinners();
   if ($("game-dialog").open) renderGameFacts();
@@ -679,13 +617,6 @@ function bindPublic() {
     const open = t.closest("[data-open-game]");
     if (open) openGame(open.dataset.openGame);
     if (t.closest("[data-close-dialog]") || isBackdrop(e)) t.closest("dialog").close();
-    const step = t.closest("[data-tray]");
-    if (step) {
-      const id = step.dataset.tray;
-      state.tray[id] = Math.min(20, Math.max(0, (state.tray[id] || 0) + Number(step.dataset.step)));
-      renderSnacks();
-    }
-    if (t.closest("[data-clear-tray]")) { state.tray = {}; renderSnacks(); }
     const f = t.closest("[data-filter]");
     if (f) {
       state.filter = state.filter === f.dataset.filter ? "all" : f.dataset.filter;

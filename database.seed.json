@@ -81,35 +81,5 @@
       "active": true,
       "order": 9
     }
-  },
-  "menu": {
-    "maggi": {
-      "name": "Maggi",
-      "description": "Hot masala noodles, made fresh at the stall.",
-      "price": 40,
-      "status": "in_stock",
-      "order": 1
-    },
-    "chocolate-parle-g-rolls": {
-      "name": "Chocolate-filled Parle-G rolls",
-      "description": "Crunchy Parle-G rolled with melty chocolate inside.",
-      "price": 30,
-      "status": "in_stock",
-      "order": 2
-    },
-    "choco-lava-muffin": {
-      "name": "Choco Lava Muffin",
-      "description": "Warm muffin with a gooey chocolate centre.",
-      "price": 40,
-      "status": "in_stock",
-      "order": 3
-    },
-    "combo-pass": {
-      "name": "Combo Pass",
-      "description": "One pass, all the games, plus a snack.",
-      "price": 60,
-      "status": "in_stock",
-      "order": 4
-    }
   }
 }

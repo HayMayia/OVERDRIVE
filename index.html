@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070807">
   <title>OVERDRIVE: Live Stall Board</title>
-  <meta name="description" content="Nine carnival games, hot snacks and live high scores at the OVERDRIVE Christmas stall on December 25, 2026.">
+  <meta name="description" content="Nine carnival games, live high scores and prizes at the OVERDRIVE Christmas stall on December 25, 2026.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OVERDRIVE: The Best of the Best">
-  <meta property="og:description" content="Nine carnival games, hot snacks and live high scores. December 25, 2026.">
+  <meta property="og:description" content="Nine carnival games, live high scores and prizes. December 25, 2026.">
   <meta property="og:url" content="https://haymayia.github.io/OVERDRIVE/">
   <meta property="og:image" content="https://haymayia.github.io/OVERDRIVE/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,6 @@
       </a>
       <nav class="header-nav" aria-label="Sections">
         <a href="#games">Games</a>
-        <a href="#snacks">Snacks</a>
         <a href="#scores">Scores</a>
         <a href="#winners">Winners</a>
       </nav>
@@ -66,7 +65,7 @@
         <div class="tile tile-main">
           <h1><img src="./assets/hero-plaque.webp" alt="OVERDRIVE" class="plaque" id="plaque" width="868" height="541" fetchpriority="high"></h1>
           <p class="hero-tagline">The best of the best</p>
-          <p class="hero-copy">Food, games, and a whole lot of fun. Live scores and instant alerts.</p>
+          <p class="hero-copy">Games and a whole lot of fun. Live scores and instant alerts.</p>
           <div class="hero-cta">
             <a href="#games" class="btn btn-gold">
               <svg class="i"><use href="./assets/icons.svg#gamepad-2"/></svg>See the games
@@ -95,7 +94,7 @@
           </button>
           <div class="stats">
             <a class="tile stat" href="#games"><strong id="stat-games">9</strong><span>Games</span></a>
-            <a class="tile stat" href="#snacks"><strong id="stat-snacks">4</strong><span>Snacks</span></a>
+            <a class="tile stat" href="#winners"><strong id="stat-prizes">3</strong><span>Prize games</span></a>
             <div class="tile stat stat-accent"><strong id="stat-day">Dec 25</strong><span id="stat-day-label">Carnival</span></div>
           </div>
         </div>
@@ -121,15 +120,6 @@
           </button>
         </div>
       </div>
-    </section>
-
-    <section id="snacks" class="section">
-      <div class="section-head">
-        <h2>Snack Menu</h2>
-        <p id="snack-note">Add a few to your tray and see what it comes to.</p>
-      </div>
-      <div id="snack-grid" class="snack-grid"></div>
-      <div id="tray" class="tray" hidden aria-live="polite"></div>
     </section>
 
     <section id="scores" class="section">
@@ -179,7 +169,6 @@
 
   <nav class="tabbar" aria-label="Quick links">
     <a href="#games"><svg class="i"><use href="./assets/icons.svg#gamepad-2"/></svg>Games</a>
-    <a href="#snacks"><svg class="i"><use href="./assets/icons.svg#utensils"/></svg>Snacks</a>
     <a href="#scores"><svg class="i"><use href="./assets/icons.svg#trophy"/></svg>Scores</a>
     <a href="#winners"><svg class="i"><use href="./assets/icons.svg#medal"/></svg>Winners</a>
   </nav>
@@ -228,8 +217,7 @@
     <div id="admin-dash" hidden>
       <div class="admin-top">
         <div class="seg" role="group" aria-label="Admin sections">
-          <button type="button" data-tab="stock" aria-pressed="true">Snacks</button>
-          <button type="button" data-tab="results" aria-pressed="false">Scores</button>
+          <button type="button" data-tab="results" aria-pressed="true">Scores</button>
           <button type="button" data-tab="games" aria-pressed="false">Games</button>
           <button type="button" data-tab="alerts" aria-pressed="false">Alerts</button>
         </div>
@@ -237,22 +225,11 @@
       </div>
 
       <div id="starter" class="notice" hidden>
-        <p><strong>Your database is empty.</strong> Load the nine games and the snack menu to get going. You can change everything afterwards.</p>
-        <div class="row"><button type="button" id="starter-btn" class="btn btn-gold">Load starter games and menu</button></div>
+        <p><strong>Your database is empty.</strong> Load the nine games to get going. You can change everything afterwards.</p>
+        <div class="row"><button type="button" id="starter-btn" class="btn btn-gold">Load the nine games</button></div>
       </div>
 
-      <div data-panel="stock">
-        <div id="admin-menu" class="admin-list"></div>
-        <form id="add-snack" class="form form-grid subpanel">
-          <h3>Add a snack</h3>
-          <label class="field"><span>Name</span><input name="name" required maxlength="60"></label>
-          <label class="field"><span>Price (<span class="cur"></span>)</span><input name="price" type="number" required min="0" max="10000" step="1"></label>
-          <label class="field wide"><span>Short description</span><input name="description" maxlength="100"></label>
-          <div class="wide"><button class="btn btn-teal">Add snack</button></div>
-        </form>
-      </div>
-
-      <div data-panel="results" hidden>
+      <div data-panel="results">
         <form id="result-form" class="form form-grid subpanel">
           <h3 id="result-title">Add a result</h3>
           <label class="field wide"><span>Game</span><select name="game" id="result-game" required></select></label>
@@ -295,7 +272,7 @@
     </div>
   </dialog>
 
-  <noscript><p class="empty">This board needs JavaScript to show the games, snacks and live scores.</p></noscript>
+  <noscript><p class="empty">This board needs JavaScript to show the games and live scores.</p></noscript>
 
   <script src="./vendor/confetti.browser.js" defer></script>
   <script src="./config.js" defer></script>

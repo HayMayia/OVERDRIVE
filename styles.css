@@ -214,33 +214,6 @@ main { position: relative; z-index: 3; padding-bottom: 3rem; }
 .play-chip span { display: none; }
 .pick-btn { display: flex; margin: 1.6rem auto 0; position: relative; z-index: 2; }
 
-/* Snacks */
-.snack-grid { display: grid; gap: 1rem; }
-.snack { display: grid; grid-template-columns: 128px 1fr; border: 3px solid #000; border-radius: 12px; background: var(--wood); box-shadow: 5px 5px 0 #000; overflow: hidden; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
-.snack:hover { transform: translate(-2px, -3px); box-shadow: 8px 8px 0 var(--gold-deep); }
-.snack-art { position: relative; display: grid; place-items: center; background: #050505; border-right: 3px solid #000; color: var(--gold); font-size: 2.4rem; }
-.snack-art img { width: 100%; transition: transform 260ms var(--ease); }
-.snack:hover .snack-art img { transform: scale(1.06) rotate(-2deg); }
-.snack-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: 0.95rem 1rem; min-width: 0; }
-.snack h3 { font-size: 1.6rem; }
-.snack p { font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
-.snack-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; margin-top: auto; padding-top: 0.4rem; }
-.snack-price { font: 800 2.3rem/1 var(--display); color: var(--gold); }
-.stock { padding: 0.2rem 0.6rem; border-radius: 5px; border: 2px solid #000; font: 800 0.98rem/1.1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
-.stock-in_stock { background: var(--teal); color: #041d1b; }
-.stock-low_stock { background: var(--orange); color: #180602; }
-.stepper { display: inline-flex; align-items: center; border: 2px solid #000; border-radius: 8px; background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 #000; }
-.stepper button { display: grid; place-items: center; width: 42px; height: 40px; padding: 0; border: 0; background: none; }
-.stepper b { min-width: 1.4ch; text-align: center; font: 800 1.4rem/1 var(--display); }
-.is-out .snack-art img { filter: grayscale(1); opacity: 0.45; }
-.is-out h3, .is-out .snack-price { color: var(--muted); }
-.is-out .snack-price { text-decoration: line-through; }
-.stamp { position: absolute; padding: 0.35rem 0.6rem; border: 3px solid #ff6a5e; border-radius: 6px; background: rgba(7, 8, 7, 0.75); font: 800 1.4rem/1 var(--display); text-transform: uppercase; color: #ff8d83; rotate: -14deg; white-space: nowrap; }
-.tray { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; padding: 0.85rem 1rem; border: 3px solid #000; border-radius: 10px; background: var(--teal); color: #041d1b; box-shadow: 5px 5px 0 #000; }
-.tray div { display: grid; min-width: 0; }
-.tray strong { font: 800 1.6rem/1.1 var(--display); text-transform: uppercase; }
-.tray span:not(.cur-sign) { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
-
 /* Scores */
 .scores-layout { display: grid; gap: 1.6rem; }
 .scores-main { min-width: 0; }
@@ -300,7 +273,7 @@ main { position: relative; z-index: 3; padding-bottom: 3rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; }
 .footer-tag { font: 700 1.1rem/1.4 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); }
 
-.tabbar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #100c09; border-top: 3px solid var(--gold-deep); }
+.tabbar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #100c09; border-top: 3px solid var(--gold-deep); }
 .tabbar a { display: grid; justify-items: center; gap: 0.2rem; padding: 0.55rem 0 0.5rem; font: 700 1rem/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
 .tabbar .i { width: 22px; height: 22px; }
 .tabbar a[aria-current] { color: var(--gold); }
@@ -384,9 +357,6 @@ input::placeholder { color: #8f8470; }
 .admin-row small { display: block; font-size: 0.9rem; color: var(--muted); }
 .admin-row.is-hidden b { color: var(--muted); }
 .admin-row select { width: auto; }
-.seg-stock button { padding-inline: 0.6rem; font-size: 0.95rem; }
-.seg-stock .s-in_stock[aria-pressed="true"] { background: var(--teal); }
-.seg-stock .s-out_of_stock[aria-pressed="true"] { background: var(--crimson); color: #fff6e8; }
 .price-edit { display: flex; align-items: center; gap: 0.4rem; }
 .price-edit input { width: 84px; }
 .subpanel { margin-bottom: 1.2rem; padding: 1.1rem; border: 2px solid var(--line); border-radius: 8px; background: rgba(0, 0, 0, 0.28); }
@@ -397,11 +367,6 @@ input::placeholder { color: #8f8470; }
 @media (min-width: 640px) {
   .form-grid { grid-template-columns: 1fr 1fr; }
   .form-grid h3, .wide { grid-column: 1 / -1; }
-  .snack-grid { grid-template-columns: 1fr 1fr; gap: 1.3rem; }
-  .snack { grid-template-columns: 1fr; }
-  .snack-art { aspect-ratio: 16 / 10; overflow: hidden; border-right: 0; border-bottom: 3px solid #000; }
-  .snack-art img { height: 100%; object-fit: contain; }
-  .stamp { font-size: 2.4rem; }
   .game-grid { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
   .game-card { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 0.5rem; padding: 0.8rem 0.8rem 1.1rem; text-align: center; }
   .game-card + .game-card::before { content: none; }
@@ -430,13 +395,9 @@ input::placeholder { color: #8f8470; }
   .tabbar { display: none; }
   .footer { padding-bottom: 1.8rem; }
   .toasts { inset: auto 1.2rem 1.2rem auto; width: 380px; margin: 0; }
-  .tray { bottom: 1.1rem; }
   .section { margin-top: 5rem; }
   .board-inner { padding: 5.5rem 5.4rem 6rem; }
   .garland { --w: 340px; }
-  .snack-grid { grid-template-columns: repeat(4, 1fr); }
-  .snack-art { aspect-ratio: 1; }
-  .stamp { font-size: 1.9rem; }
   .scores-layout { grid-template-columns: 300px 1fr; gap: 2.4rem; align-items: start; }
   .scores-poster { display: block; position: sticky; top: 5.5rem; }
   .winner-boards { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
